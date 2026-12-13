@@ -11,7 +11,7 @@
     // Paste a form endpoint (e.g. https://formspree.io/f/xxxxxxx) to receive RSVPs by email.
     // Left empty, answers are only kept in the guest's own browser (demo mode).
     rsvpEndpoint: "",
-    defaultLang: "en"
+    defaultLang: "sv" // "sv" or "en" — guests can switch with the SV/EN button
   };
 
   const $ = (s, c = document) => c.querySelector(s);
@@ -22,8 +22,8 @@
   const PALETTE = ["#b8492f", "#e8b4a6", "#c49a4a", "#e8cf94", "#9fb178", "#fffaf3"];
 
   /* ---------------- i18n ---------------- */
-  let lang = localStorage.getItem("av-lang") ||
-    ((navigator.language || "").toLowerCase().startsWith("sv") ? "sv" : CONFIG.defaultLang);
+  let lang = CONFIG.defaultLang;
+  try { lang = localStorage.getItem("av-lang") || lang; } catch (e) {}
   const t = (key) => (window.I18N[lang] && window.I18N[lang][key]) || window.I18N.en[key] || key;
 
   function applyLang() {
@@ -34,7 +34,7 @@
   }
   $("#langToggle").addEventListener("click", () => {
     lang = lang === "en" ? "sv" : "en";
-    localStorage.setItem("av-lang", lang);
+    try { localStorage.setItem("av-lang", lang); } catch (e) {}
     applyLang();
   });
 

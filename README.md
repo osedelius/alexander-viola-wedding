@@ -24,7 +24,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 | FAQ | Accordion |
 | Footer | "Send love" heart button |
 
-Swedish / English toggle in the top bar (auto-detects Swedish browsers). Animations are toned down for visitors who have *reduce motion* turned on.
+The site is in Swedish by default, with an SV/EN toggle in the top bar (the guest's choice is remembered). Change `CONFIG.defaultLang` in `js/main.js` to switch the default. Animations are toned down for visitors who have *reduce motion* turned on.
 
 ## Editing
 
